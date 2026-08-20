@@ -1,0 +1,266 @@
+/* =========================================================
+   Lara's Hairline — custom styles
+   Tailwind (CDN) handles utility classes; this file holds
+   design tokens, fonts, and the bespoke "hairline" motifs
+   that Tailwind's utility classes can't express cleanly.
+   ========================================================= */
+
+:root {
+  --color-cream:        #FBF7F2;
+  --color-cream-deep:   #F2E9E0;
+  --color-ink:          #241B1A;
+  --color-ink-soft:     #4A3F3D;
+  --color-burgundy:     #6E2438;
+  --color-burgundy-deep:#4E1826;
+  --color-rose:         #C98A96;
+  --color-gold:         #AD8A52;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+}
+
+/* -----------------------------------------------------------
+   The Part — signature motif.
+   A hairline (literally) parting line used as a section
+   divider and as an underline accent beneath headings, in
+   place of generic numbered markers or icon bullets.
+   ----------------------------------------------------------- */
+.the-part {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-gold) 15%,
+    var(--color-gold) 85%,
+    transparent 100%
+  );
+  opacity: 0.55;
+}
+
+.the-part::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-gold);
+}
+
+.part-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.part-underline::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: -0.35em;
+  height: 2px;
+  background: var(--color-gold);
+  transform: scaleX(0.86);
+  transform-origin: left;
+}
+
+/* Comb-tooth eyebrow marker used before section labels */
+.comb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.comb-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+/* -----------------------------------------------------------
+   Reveal-on-scroll (driven by IntersectionObserver in script.js)
+   ----------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -----------------------------------------------------------
+   Navbar
+   ----------------------------------------------------------- */
+#navbar {
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+}
+
+#navbar.scrolled {
+  background-color: rgba(251, 247, 242, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1px 0 rgba(173, 138, 82, 0.25);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--color-ink-soft);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1px;
+  background: var(--color-gold);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--color-burgundy);
+}
+
+/* -----------------------------------------------------------
+   Buttons
+   ----------------------------------------------------------- */
+.btn-primary {
+  background-color: var(--color-burgundy);
+  color: var(--color-cream);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-burgundy-deep);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
+/* -----------------------------------------------------------
+   Service / feature / gallery cards
+   ----------------------------------------------------------- */
+.service-card {
+  background: #fff;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -20px rgba(36, 27, 26, 0.25);
+}
+
+.service-card img {
+  transition: transform 0.6s ease;
+}
+
+.service-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Gallery filter buttons */
+.filter-btn {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.filter-btn.active {
+  background-color: var(--color-burgundy);
+  color: var(--color-cream);
+  border-color: var(--color-burgundy);
+}
+
+.gallery-item {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.gallery-item.hidden-item {
+  display: none;
+}
+
+.gallery-item img {
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Lightbox */
+#lightbox {
+  transition: opacity 0.3s ease;
+}
+
+/* -----------------------------------------------------------
+   Floating WhatsApp button
+   ----------------------------------------------------------- */
+@keyframes gentle-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+}
+
+#whatsapp-float {
+  animation: gentle-pulse 2.8s infinite;
+}
+
+/* Scroll-to-top button */
+#scroll-top-btn {
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+#scroll-top-btn.hidden-btn {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 2px;
+}
